@@ -22,7 +22,7 @@ export default async function LinksPage() {
   return (
     <main className="relative w-11/12 max-w-7xl mx-auto py-24">
       {/* Container matching your Team component style */}
-      <div className="relative bg-primary-darker/75 backdrop-blur-xl rounded-3xl overflow-hidden border border-primary/35 shadow-[0_25px_70px_rgba(0,0,0,0.5)]">
+      <div className="winter-panel relative bg-primary-darker/75 backdrop-blur-xl rounded-3xl overflow-hidden border border-primary/35 shadow-[0_25px_70px_rgba(0,0,0,0.5)]">
         
         {/* Background pattern */}
         <div className="absolute inset-0 opacity-5">

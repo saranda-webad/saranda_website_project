@@ -31,7 +31,11 @@ export default function Hero({className, ...props}) {
         className="-z-1 object-cover"
       />
       <div
-        className="h-full animate-heroslideup"
+        aria-hidden="true"
+        className="winter-hero-frost pointer-events-none absolute inset-0 z-0"
+      ></div>
+      <div
+        className="relative z-[2] h-full animate-heroslideup"
       >
         <div
           id={the_saranda_text_id}

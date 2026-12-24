@@ -149,8 +149,7 @@ export default function Team({ team, className = "", ...props }) {
       {...props}
     >
       {/* Forest-themed container */}
-
-      <div className="relative bg-gradient-to-br from-[#1a4d2e]/85 via-[#2d5016]/80 to-[#1a3825]/90 backdrop-blur-xl rounded-2xl md:rounded-3xl overflow-hidden border border-[#2d5016]/50 shadow-[0_18px_50px_rgba(0,0,0,0.5),0_0_40px_rgba(26,77,46,0.25)] md:shadow-[0_30px_80px_rgba(0,0,0,0.65),0_0_60px_rgba(26,77,46,0.28)]">
+      <div className="winter-panel relative bg-gradient-to-br from-[#1a4d2e]/85 via-[#2d5016]/80 to-[#1a3825]/90 backdrop-blur-xl rounded-2xl md:rounded-3xl overflow-hidden border border-[#2d5016]/50 shadow-[0_18px_50px_rgba(0,0,0,0.5),0_0_40px_rgba(26,77,46,0.25)] md:shadow-[0_30px_80px_rgba(0,0,0,0.65),0_0_60px_rgba(26,77,46,0.28)]">
         {organicTheme && <OrganicSectionFrame theme={organicTheme} />}
 
         {/* Organic forest patterns */}
