@@ -8,6 +8,7 @@ import { GiHamburgerMenu } from "react-icons/gi";
 import { RxCross2 } from "react-icons/rx";
 import { useState, useEffect } from "react";
 import { twJoin } from "tailwind-merge";
+import { usePathname } from "next/navigation";
 import Nav from "./Nav";
 
 
@@ -20,6 +21,8 @@ export default function Header({
   const [showHeader, setShowHeader] = useState(true);
   const [positionType, setPositionType] = useState("absolute");
   const [lastScrollY, setLastScrollY] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const isHome = usePathname() === "/";
 
   const closeSidebar = () => setSidebarOpened(false);
   const openSidebar = () => setSidebarOpened(true);
@@ -27,6 +30,7 @@ export default function Header({
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
+      setIsScrolled(currentScrollY > 16);
       if (currentScrollY > lastScrollY && currentScrollY > 60) {
         setShowHeader(false);
       } else {
@@ -47,12 +51,13 @@ export default function Header({
   return <>
     <header
       className={twJoin(
-        `grid md:grid-cols-[1fr_8fr_1fr] grid-cols-[1fr_1fr] items-center
+        `site-header grid md:grid-cols-[1fr_8fr_1fr] grid-cols-[1fr_1fr] items-center
         px-[2rem] md:px-[1rem] py-[0.5rem] text-primary z-500 w-full
         backdrop-blur-3xl bg-neutral-light/40 transition-transform
         duration-300`,
         showHeader ? "translate-y-0" : "-translate-y-full",
         positionType,
+        isHome && !isScrolled && "site-header--blend",
         className
       )}
     >
@@ -90,7 +95,7 @@ export default function Header({
       onClick={closeSidebar}
     ></div>
     <header className={twJoin(
-      `fixed inset-0 left-1/3 bg-neutral-dark-glass backdrop-blur-xl z-1000
+      `site-drawer fixed inset-0 left-1/3 bg-neutral-dark-glass backdrop-blur-xl z-1000
       md:hidden px-[3rem] py-[3rem] text-neutral-light transition-transform
       duration-300 ease-in-out overflow-y-scroll`,
       sidebarOpend ? "translate-x-0" : "translate-x-full"
