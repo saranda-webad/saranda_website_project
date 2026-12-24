@@ -36,7 +36,7 @@ export default async function Footer({
   return <>
     <footer
       className={twJoin(
-        `pt-[2.25rem] px-[2rem] bg-neutral-dark text-neutral-light`,
+        `site-footer pt-[2.25rem] px-[2rem] bg-neutral-dark text-neutral-light`,
         className
       )}
     >

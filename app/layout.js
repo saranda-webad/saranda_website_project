@@ -14,6 +14,7 @@ import { IoMdMicrophone } from "react-icons/io";
 import { IoNewspaperOutline } from "react-icons/io5"; 
 import { getCommunityLinks } from "@/lib/cmsdata";
 import ScrollTopButton from "@/components/layout/ScrollTopButton";
+import WinterEffects from "@/components/seasonal/WinterEffects";
 import { Analytics } from "@vercel/analytics/next"
 
 
@@ -104,6 +105,7 @@ export default async function RootLayout({ children }) {
     </head>
       <body className="bg-neutral-light">
         <Header navbarOptions={navbarOptions}/>
+        <WinterEffects/>
         {children}
         <ScrollTopButton/>
         <Footer communities={communities}/>
